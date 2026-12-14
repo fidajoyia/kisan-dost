@@ -1,6 +1,6 @@
 {
  "name": "AgriSmart leaf model v8",
- "trained": "2026-12-14",
+ "trained": "2026-12-15",
  "test_accuracy": 95.76,
  "crop_accuracy": 99.85,
  "test_photos": 11367,
@@ -1158,22 +1158,26 @@
   "other plants refused (800)": "87.5 -> 88.5"
  },
  "tests_v8": {
-  "note": "v8 = v7 backbone unchanged + re-trained classifier head (new in-field cotton photos; distillation from v7 on all other photos). Held-out photos, app decision rule with 3 views; v7 -> v8",
-  "cotton field photos (521)": {
-   "right crop": "89.3 -> 98.5",
-   "wrong crop": "3.3 -> 0.6",
-   "right disease": "82.0 -> 93.1"
+  "note": "v8 = v7 backbone unchanged + re-trained classifier head (new in-field cotton photos and real guava leaf photos; distillation from v7 on all other photos). Held-out photos, app decision rule with 3 views; v7 -> v8",
+  "new cotton + guava photos (801)": {
+   "right crop": "74.0 -> 98.8",
+   "wrong crop": "5.2 -> 0.4",
+   "right disease": "64.7 -> 95.9"
   },
-  "other crops, dataset photos (330)": {
+  "guava leaves (healthy 90, rust 90, iNaturalist 100)": {
+   "guava named": "100 / 100 / 99",
+   "caution": "guava leaf dataset is augmented (rotated copies), so near-duplicates can sit in train and test"
+  },
+  "other crops, dataset photos (341)": {
    "right crop": "100.0 -> 100.0",
-   "right disease": "95.5 -> 95.8",
+   "right disease": "97.7 -> 97.1",
    "same answer as v7": "100.0"
   },
   "other crops, iNaturalist phone photos (344)": {
-   "right crop": "94.5 -> 94.5",
-   "same answer as v7": "99.4"
+   "right crop": "94.8 -> 95.1",
+   "same answer as v7": "98.5"
   },
-  "other plants refused (145)": "84.8 -> 86.2",
+  "other plants refused (134)": "81.3 -> 79.1",
   "new cotton classes": [
    "Target Spot",
    "Powdery Mildew",
@@ -1181,11 +1185,12 @@
    "Cercospora"
   ],
   "sources_added": [
-   "Ashmita2000/Cotton_Leaves (HF)",
+   "Ashmita2000/Cotton_Leaves",
    "Project-AgML/cotton_disease_classification",
    "Project-AgML/cotton_leaf_disease_classification",
    "Project-AgML/cotton_leaf_disease_classification_bangladesh_2",
-   "iNaturalist Gossypium research-grade CC photos"
+   "YaswanthReddy23/Guava_leaf (Healthy, Red rust)",
+   "iNaturalist Gossypium and Psidium guajava research-grade CC photos"
   ]
  }
 }

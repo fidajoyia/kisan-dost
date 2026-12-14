@@ -18,7 +18,8 @@ def load(f):
     z = np.load(f); return {k: z[k] for k in z.files}
 
 def merge(*zs): return {k: np.concatenate([z[k] for z in zs]) for k in zs[0]}
-COT = merge(load("feats_cot_a.npz"), load("feats_cdc.npz")); REP = [load(f) for f in sys.argv[1:] or ["feats_rep.npz", "feats_inat.npz"]]
+import os
+COT = merge(*[load(f) for f in ["feats_cot_a.npz", "feats_cdc.npz", "feats_guava.npz", "feats_gleaf.npz"] if os.path.exists(f)]); REP = [load(f) for f in sys.argv[1:] or ["feats_rep.npz", "feats_inat.npz"]]
 cnt = collections.Counter(COT["labels"])
 NEW = sorted(l for l in cnt if l not in lab7 and cnt[l] >= 30)
 print("cotton photos per class", dict(sorted(cnt.items())), "\nnew classes", NEW)
@@ -83,7 +84,7 @@ def rep(name, ii, F, P7, S, Y):
     print(f"{name:28s} n={n:5d}  v7 {fmt(stat(d7))} | v8 {fmt(stat(d8))} | same decision {same:.1f}%")
 def fmt(s): return " ".join(f"{k} {v:5.1f}" for k, v in s.items())
 rte = np.array(rte); cte = np.array(cte)
-rep("COTTON field test (20%)", cte, COT["feats"], COT["probs"], COT["sim"], COT["labels"])
+rep("NEW DATA test (20%)", cte, COT["feats"], COT["probs"], COT["sim"], COT["labels"])
 isw = np.array([str(p).startswith("wild/") for p in R["paths"][rte]])
 rep("REPLAY datasets test", rte[~isw], R["feats"], R["probs"], R["sim"], R["labels"])
 rw = rte[isw]; rw = rw[np.array([not str(l).startswith("other") for l in R["labels"][rw]])]
@@ -96,7 +97,9 @@ print("OTHER plants refused: v7 %.1f%%  v8 %.1f%%  (n=%d)" % (np.mean([decide(R[
 p8 = probs_of(COT["feats"][cte]); d8 = [decide(p8[j], COT["sim"][cte][j, :3].max(), labels, guard) for j in range(len(cte))]
 for l in sorted(set(COT["labels"][cte])):
     m = [j for j in range(len(cte)) if COT["labels"][cte][j] == l]
-    print(f"   {l:32s} n={len(m):3d} cotton named {np.mean([d8[j][1] == 'cotton' and d8[j][0] == 'answer' for j in m]) * 100:5.1f}%  class right {np.mean([d8[j][3] == l for j in m]) * 100:5.1f}%")
+    c = l.split("|")[0]
+    if c == "other": print(f"   {l:32s} n={len(m):3d} refused {np.mean([d8[j][0] != 'answer' for j in m]) * 100:5.1f}%"); continue
+    print(f"   {l:32s} n={len(m):3d} crop named {np.mean([d8[j][1] == c and d8[j][0] == 'answer' for j in m]) * 100:5.1f}%  class right {np.mean([d8[j][3] == l for j in m]) * 100:5.1f}%")
 
 # new class centres for the 'is this one of our plants' check
 Fn = torch.nn.functional.normalize(torch.tensor(COT["feats"][ctr][:, :3].reshape(-1, 768), dtype=torch.float32), dim=-1).numpy()
