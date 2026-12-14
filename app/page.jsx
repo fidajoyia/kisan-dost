@@ -328,7 +328,7 @@ export default function Home() {
                 {result.is_plant === false ? <TrainedCrops lang={lang} /> : null}
               </div>
             ) : (
-              <div className="stack">
+              <div className="stack home">
                 {floodHot ? floodCard : null}
                 <section className="hero">
                   <h2>{t("پتے کی تصویر سے بیماری اور دوا")}</h2>
