@@ -456,33 +456,14 @@ html[lang="en"] .back svg{transform:scaleX(-1)}
 .rs-tags{margin:2px 0 0;font-size:.85rem;color:var(--leaf)}
 .rs-title{display:block;text-align:left;font-weight:600}
 
-/* ---- Laptop / desktop: wide layout, tabs become a side menu (phones are unchanged) ---- */
-@media (min-width:720px) and (max-width:1023.98px){
-  .app,.bottomnav{max-width:900px}
-  .screen{padding:18px 20px 10px}
+/* ---- Laptop / tablet: same design, just uses the wider screen (phones unchanged) ---- */
+@media (min-width:720px){
+  .app,.bottomnav{max-width:min(1180px,100%)}
+  .screen{padding:18px 24px 12px}
+  .pickloc{margin:12px 24px 0}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (min-width:1024px){
-  body{background:var(--leaf-soft)}
-  .app{max-width:1360px;display:grid;grid-template-columns:232px minmax(0,1fr);align-content:start;padding-bottom:0;background:var(--soil)}
-  .app>*{grid-column:2}
-  .topbar{grid-column:1/-1;grid-row:1;padding:10px 24px}
-  .topbar h1{font-size:1.8rem}
-  .tb-place{flex:0 1 420px;margin-inline-start:auto}
-  .bottomnav{grid-column:1;grid-row:2/span 3;position:sticky;top:64px;align-self:start;height:calc(100dvh - 64px);max-width:none;margin:0;
-    display:flex;flex-direction:column;gap:6px;padding:18px 12px;border-top:0;border-inline-end:1px solid var(--line);box-shadow:none}
-  .bottomnav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:8px 12px;border-radius:14px}
-  .bottomnav button:hover{background:var(--leaf-soft)}
-  .bottomnav button[aria-selected="true"]{background:var(--leaf-soft)}
-  .bn-ico{width:36px;height:36px}
-  .bn-lbl{font-size:1.02rem}
-  .pickloc{margin:16px 28px 0;max-width:1064px}
-  .pickloc-row .btn{white-space:nowrap;flex:none}
-  .screen{padding:22px 28px 28px;width:100%;max-width:1120px}
-  .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
-  .home>:not(.hero):not(.tiles){grid-column:1/-1}
-  .home .hero{position:sticky;top:86px;padding:22px}
-  .home .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile{min-height:132px}
-  .screen-head h2{font-size:2rem}
+@media (min-width:1100px){
+  .screen{padding:22px 32px 14px}
+  .tile{min-height:124px}
 }
