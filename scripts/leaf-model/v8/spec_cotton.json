@@ -1,0 +1,10 @@
+[
+ {"ds": "Ashmita2000/Cotton_Leaves", "cfg": "default", "n": 197, "folder": "cot",
+  "map": {"Aphids edited": "cotton|Aphids", "Bacterial Blight edited": "cotton|Bacterial Blight", "Healthy leaf edited": "cotton|Healthy", "Powdery Mildew Edited": "cotton|Powdery Mildew", "Target spot edited": "cotton|Target Spot"}},
+ {"ds": "Project-AgML/cotton_disease_classification", "cfg": "default", "n": 132, "folder": "cot",
+  "map": {"Alternaria": "cotton|Alternaria", "Bacterial Blight": "cotton|Bacterial Blight", "Cercospora": "cotton|Cercospora", "Grey Mildew": "cotton|Powdery Mildew", "Healthy": "cotton|Healthy"}},
+ {"ds": "Project-AgML/cotton_leaf_disease_classification", "cfg": "raw", "n": 1373, "folder": "cot", "cap": 200,
+  "map": {"Alternaria_Leaf": "cotton|Alternaria", "Bacterial_Blight": "cotton|Bacterial Blight", "Fusarium_Wilt": "cotton|Fusarium Wilt", "Healthy_Leaf": "cotton|Healthy", "Verticillium_Wilt": "cotton|Verticillium Wilt"}},
+ {"ds": "Project-AgML/cotton_leaf_disease_classification_bangladesh_2", "cfg": "raw", "n": 2137, "folder": "cot", "cap": 150,
+  "map": {"Bacterial Blight": "cotton|Bacterial Blight", "Curl Virus": "cotton|Curl Virus", "Healthy Leaf": "cotton|Healthy", "Herbicide Growth Damage": "cotton|Herbicide Growth Damage", "Leaf Hopper Jassids": "cotton|Leaf Hopper Jassids", "Leaf Redding": "cotton|Leaf Redding", "Leaf Variegation": "cotton|Leaf Variegation"}}
+]

@@ -1,0 +1,411 @@
+[
+{
+"ds": "Project-AgML/COLD_onion_leaf_disease_classification",
+"cfg": "raw",
+"n": 815,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Iris yellow virus": "onion|Iris Yellow Virus",
+"Stemphylium leaf blight and collectrichum leaf blight": "onion|Leaf Blight",
+"healthy": "onion|Healthy",
+"purple blotch": "onion|Purple Blotch"
+}
+},
+{
+"ds": "Project-AgML/COLD_chili_leaf_disease_classification",
+"cfg": "raw",
+"n": 532,
+"folder": "rep",
+"cap": 30,
+"map": {
+"cercospora": "chili|Cercospora Leaf Spot",
+"healthy": "chili|Healthy",
+"mites_and_trips": "chili|Mites and Thrips",
+"nutritional": "chili|Nutrient Deficiency",
+"powdery mildew": "chili|Powdery Mildew"
+}
+},
+{
+"ds": "Project-AgML/banana_leaf_disease_classification",
+"cfg": "default",
+"n": 1288,
+"folder": "rep",
+"cap": 30,
+"map": {
+"healthy": "banana|Healthy",
+"segatoka": "banana|Sigatoka",
+"xamthomonas": "banana|Xanthomonas Wilt"
+}
+},
+{
+"ds": "Project-AgML/grape_leaf_disease_classification",
+"cfg": "default",
+"n": 2726,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Bacterial Leaf Spot": "grape|Bacterial Leaf Spot",
+"Downy Mildew": "grape|Downy Mildew",
+"Healthy Leaves": "grape|Healthy",
+"Powdery Mildew": "grape|Powdery Mildew"
+}
+},
+{
+"ds": "Project-AgML/apple_leaf_disease_classification",
+"cfg": "default",
+"n": 5612,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Alternaria": "apple|Alternaria",
+"Apple_Mosaic": "apple|Mosaic",
+"Healthy": "apple|Healthy"
+}
+},
+{
+"ds": "Project-AgML/lentil_disease_classification",
+"cfg": "default",
+"n": 5349,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Ascochyta blight": "lentil|Ascochyta Blight",
+"Lentil Rust": "lentil|Rust",
+"Normal": "lentil|Healthy",
+"Powdery Mildew": "lentil|Powdery Mildew"
+}
+},
+{
+"ds": "Project-AgML/mulberry_leaf_variety_classification",
+"cfg": "default",
+"n": 5262,
+"folder": "rep",
+"cap": 30,
+"map": {
+"BlackAustralia": "mulberry|Healthy",
+"BlackOodTurkey": "mulberry|Healthy",
+"Buriram60": "mulberry|Healthy",
+"ChiangMai60": "mulberry|Healthy",
+"ChiangMaiBuriram60": "mulberry|Healthy",
+"Kamphaengsaeng42": "mulberry|Healthy",
+"RedKing": "mulberry|Healthy",
+"TaiwanMeacho": "mulberry|Healthy",
+"TaiwanStraberry": "mulberry|Healthy",
+"WhiteKing": "mulberry|Healthy"
+}
+},
+{
+"ds": "Project-AgML/java_plum_leaf_disease_classification",
+"cfg": "default",
+"n": 2400,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Bacterial_Spot": "jamun|Bacterial Spot",
+"Brown_Blight": "jamun|Brown Blight",
+"Healthy": "jamun|Healthy",
+"Powdery_Mildew": "jamun|Powdery Mildew",
+"Sooty_Mold": "jamun|Sooty Mould"
+}
+},
+{
+"ds": "Project-AgML/medicinal_leaf_species_classification",
+"cfg": "raw",
+"n": 1380,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Neem Leaf": "neem|Healthy",
+"Arjun Leaf": "arjun|Healthy"
+}
+},
+{
+"ds": "Project-AgML/date_palm_leaf_disease_classification",
+"cfg": "default",
+"n": 3089,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Black Scorch": "datepalm|Black Scorch",
+"Fusarium Wilt": "datepalm|Fusarium Wilt",
+"Healthy sample": "datepalm|Healthy",
+"Leaf Spots": "datepalm|Leaf Spot",
+"Magnesium Deficiency": "datepalm|Magnesium Deficiency",
+"Manganese Deficiency": "datepalm|Manganese Deficiency",
+"Parlatoria Blanchardi": "datepalm|Scale Insect",
+"Potassium Deficiency": "datepalm|Potassium Deficiency",
+"Rachis Blight": "datepalm|Rachis Blight"
+}
+},
+{
+"ds": "Project-AgML/IDDMSLD_spinach_leaf_disease_classification",
+"cfg": "default",
+"n": 3006,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Anthracnose": "spinach|Anthracnose",
+"Bacterial-Spot": "spinach|Bacterial Spot",
+"Downy-Mildew": "spinach|Downy Mildew",
+"Healthy-Leaf": "spinach|Healthy",
+"Pest-Damage": "spinach|Pest Damage"
+}
+},
+{
+"ds": "Project-AgML/lemon_leaf_disease_classification",
+"cfg": "raw",
+"n": 1354,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Anthracnose": "citrus|Anthracnose",
+"Bacterial Blight": "citrus|Bacterial Blight",
+"Citrus Canker": "citrus|canker",
+"Curl Virus": "citrus|Leaf Curl",
+"Deficiency Leaf": "citrus|Nutrient Deficiency",
+"Healthy Leaf": "citrus|Healthy",
+"Sooty Mould": "citrus|Sooty Mould",
+"Spider Mites": "citrus|Spider Mites"
+}
+},
+{
+"ds": "Project-AgML/radish_leaf_disease_classification",
+"cfg": "default",
+"n": 2801,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Black leaf spot": "radish|Black Leaf Spot",
+"Downey mildew": "radish|Downy Mildew",
+"Fresh leaf": "radish|Healthy",
+"Mosaic virus": "radish|Mosaic Virus",
+"flea beetle": "radish|Flea Beetle"
+}
+},
+{
+"ds": "Project-AgML/eggplant_leaf_disease_classification",
+"cfg": "raw",
+"n": 3116,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Aphids": "brinjal|Aphids",
+"Cercospora Leaf Spot": "brinjal|Cercospora Leaf Spot",
+"Flea Beetles": "brinjal|Flea Beetle",
+"Fresh Eggplant Leaf": "brinjal|Healthy",
+"Leaf Wilt": "brinjal|Wilt",
+"Phytophthora Blight": "brinjal|Phytophthora Blight",
+"Powdery Mildew": "brinjal|Powdery Mildew",
+"Tobacco Mosaic Virus": "brinjal|Mosaic Virus"
+}
+},
+{
+"ds": "Project-AgML/groundnut_leaf_disease_classification",
+"cfg": "default",
+"n": 1720,
+"folder": "rep",
+"cap": 30,
+"map": {
+"ALTERNARIA LEAF SPOT": "groundnut|Alternaria Leaf Spot",
+"HEALTHY": "groundnut|Healthy",
+"LEAF SPOT": "groundnut|Leaf Spot",
+"ROSETTE": "groundnut|Rosette Virus",
+"RUST": "groundnut|Rust"
+}
+},
+{
+"ds": "Project-AgML/RoseNet_leaf_disease_classification",
+"cfg": "raw",
+"n": 917,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Black Spot": "rose|Black Spot",
+"Downy Mildew": "rose|Downy Mildew",
+"Fresh Leaf": "rose|Healthy"
+}
+},
+{
+"ds": "Project-AgML/MoringaLeafNet_disease_classification",
+"cfg": "raw",
+"n": 2817,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Bacterial Leaf Spot": "moringa|Bacterial Leaf Spot",
+"Cercospora Leaf Spot": "moringa|Cercospora Leaf Spot",
+"Healthy": "moringa|Healthy",
+"Yellow": "moringa|Yellowing"
+}
+},
+{
+"ds": "Project-AgML/black_gram_disease_classification",
+"cfg": "default",
+"n": 4038,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Cercospora leaf spot": "blackgram|Cercospora Leaf Spot",
+"Healthy": "blackgram|Healthy",
+"Insect": "blackgram|Insect Damage",
+"Leaf Crinkle": "blackgram|Leaf Crinkle Virus",
+"Yellow Mosaic": "blackgram|Yellow Mosaic"
+}
+},
+{
+"ds": "Project-AgML/sunflower_disease_classification",
+"cfg": "default",
+"n": 2358,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Downy_mildew": "sunflower|Downy Mildew",
+"Fresh_leaf": "sunflower|Healthy",
+"Gray_mold": "sunflower|Gray Mould",
+"Leaf_scars": "sunflower|Leaf Scars"
+}
+},
+{
+"ds": "Project-AgML/guava_disease_classification",
+"cfg": "raw",
+"n": 3049,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Anthracnose": "guava|Anthracnose",
+"Canker": "guava|Canker",
+"Dot": "guava|Dot",
+"Healthy": "guava|Healthy",
+"Rust": "guava|Rust",
+"Scab": "guava|Scab",
+"Styler end root": null
+}
+},
+{
+"ds": "Project-AgML/plant_village_classification",
+"cfg": "default",
+"n": 55448,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Tomato___Bacterial_spot": "tomato|Bacterial Spot",
+"Tomato___Early_blight": "tomato|Early Blight",
+"Tomato___Late_blight": "tomato|Late Blight",
+"Tomato___Leaf_Mold": "tomato|Leaf Mold",
+"Tomato___Septoria_leaf_spot": "tomato|Septoria Leaf Spot",
+"Tomato___Spider_mites Two-spotted_spider_mite": "tomato|Spider Mites Two-spotted Spider Mite",
+"Tomato___Target_Spot": "tomato|Target Spot",
+"Tomato___Tomato_Yellow_Leaf_Curl_Virus": "tomato|Tomato Yellow Leaf Curl Virus",
+"Tomato___Tomato_mosaic_virus": "tomato|Tomato Mosaic Virus",
+"Tomato___healthy": "tomato|Healthy",
+"Potato___Early_blight": "potato|Early Blight",
+"Potato___Late_blight": "potato|Phytopthora",
+"Potato___healthy": "potato|Healthy",
+"Corn___Cercospora_leaf_spot Gray_leaf_spot": "maize|Gray Leaf Spot",
+"Corn___Common_rust": "maize|Common Rust",
+"Corn___Northern_Leaf_Blight": "maize|Blight",
+"Corn___healthy": "maize|Healthy",
+"Apple___healthy": "apple|Healthy",
+"Grape___healthy": "grape|Healthy",
+"Soybean___healthy": "other",
+"Strawberry___healthy": "other",
+"Raspberry___healthy": "other",
+"Background_without_leaves": "other"
+}
+},
+{
+"ds": "Project-AgML/rice_leaf_disease_classification",
+"cfg": "default",
+"n": 3829,
+"folder": "rep",
+"cap": 40,
+"map": {
+"Bacterial_Leaf_Blight": "rice|Bacterial_Leaf_Blight",
+"Brown_Spot": "rice|Brown_Spot",
+"Healthy_Rice_Leaf": "rice|Healthy",
+"Leaf_Blast": "rice|Leaf_Blast",
+"Leaf_Scald": "rice|Leaf_Scald",
+"Sheath_Blight": "rice|Sheath_Blight"
+}
+},
+{
+"ds": "Project-AgML/sugarcane_leaf_disease_classification",
+"cfg": "default",
+"n": 6748,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Banded Chlorosis": "sugarcane|Banded Chlorosis",
+"Brown Spot": "sugarcane|Brown Spot",
+"BrownRust": "sugarcane|BrownRust",
+"Grassy shoot": "sugarcane|Grassy shoot",
+"Healthy": "sugarcane|Healthy",
+"Pokkah Boeng": "sugarcane|Pokkah Boeng",
+"Sett Rot": "sugarcane|Sett Rot",
+"Smut": "sugarcane|Smut",
+"Viral Disease": "sugarcane|Viral Disease",
+"Yellow Leaf": "sugarcane|Yellow Leaf"
+}
+},
+{
+"ds": "Project-AgML/mango_leaf_disease_classification",
+"cfg": "default",
+"n": 4000,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Anthracnose": "mango|Anthracnose",
+"Bacterial_Canker": "mango|Bacterial Canker",
+"Cutting_Weevil": "mango|Cutting Weevil",
+"Die_Back": "mango|Die Back",
+"Gall_Midge": "mango|Gall Midge",
+"Healthy": "mango|Healthy",
+"Powdery_Mildew": "mango|Powdery Mildew",
+"Sooty_Mold": "mango|Sooty Mould"
+}
+},
+{
+"ds": "Project-AgML/corn_maize_leaf_disease",
+"cfg": "default",
+"n": 4188,
+"folder": "rep",
+"cap": 30,
+"map": {
+"Blight": "maize|Blight",
+"Common_Rust": "maize|Common Rust",
+"Gray_Leaf_Spot": "maize|Gray Leaf Spot",
+"Healthy": "maize|Healthy"
+}
+},
+{
+"ds": "Project-AgML/plant_doc_classification",
+"cfg": "default",
+"n": 2569,
+"folder": "rep",
+"cap": 25,
+"map": {
+"Corn Gray leaf spot": "maize|Gray Leaf Spot",
+"Corn leaf blight": "maize|Blight",
+"Corn rust leaf": "maize|Common Rust",
+"Potato leaf early blight": "potato|Early Blight",
+"Potato leaf late blight": "potato|Phytopthora",
+"Tomato Early blight leaf": "tomato|Early Blight",
+"Tomato Septoria leaf spot": "tomato|Septoria Leaf Spot",
+"Tomato leaf": "tomato|Healthy",
+"Tomato leaf bacterial spot": "tomato|Bacterial Spot",
+"Tomato leaf late blight": "tomato|Late Blight",
+"Tomato leaf mosaic virus": "tomato|Tomato Mosaic Virus",
+"Tomato leaf yellow virus": "tomato|Tomato Yellow Leaf Curl Virus",
+"Tomato mold leaf": "tomato|Leaf Mold",
+"grape leaf": "grape|Healthy",
+"Blueberry leaf": "other",
+"Cherry leaf": "other",
+"Peach leaf": "other",
+"Raspberry leaf": "other",
+"Soyabean leaf": "other",
+"Strawberry leaf": "other",
+"Bell_pepper leaf": "other"
+}
+}
+]

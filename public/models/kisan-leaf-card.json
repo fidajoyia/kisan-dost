@@ -1,6 +1,6 @@
 {
- "name": "Kisan Dost leaf model v7",
- "trained": "2026-11-18",
+ "name": "AgriSmart leaf model v8",
+ "trained": "2026-12-14",
  "test_accuracy": 95.76,
  "crop_accuracy": 99.85,
  "test_photos": 11367,
@@ -1087,6 +1087,18 @@
    "recall": 0.963,
    "precision": 0.963,
    "f1": 0.963
+  },
+  "cotton|Aphids": {
+   "test_photos": 8
+  },
+  "cotton|Cercospora": {
+   "test_photos": 8
+  },
+  "cotton|Powdery Mildew": {
+   "test_photos": 13
+  },
+  "cotton|Target Spot": {
+   "test_photos": 8
   }
  },
  "tests_app_rule": {
@@ -1144,5 +1156,36 @@
    "right disease when named": "98.7/98.9/96.9 -> 98.2/99.1/97.5"
   },
   "other plants refused (800)": "87.5 -> 88.5"
+ },
+ "tests_v8": {
+  "note": "v8 = v7 backbone unchanged + re-trained classifier head (new in-field cotton photos; distillation from v7 on all other photos). Held-out photos, app decision rule with 3 views; v7 -> v8",
+  "cotton field photos (521)": {
+   "right crop": "89.3 -> 98.5",
+   "wrong crop": "3.3 -> 0.6",
+   "right disease": "82.0 -> 93.1"
+  },
+  "other crops, dataset photos (330)": {
+   "right crop": "100.0 -> 100.0",
+   "right disease": "95.5 -> 95.8",
+   "same answer as v7": "100.0"
+  },
+  "other crops, iNaturalist phone photos (344)": {
+   "right crop": "94.5 -> 94.5",
+   "same answer as v7": "99.4"
+  },
+  "other plants refused (145)": "84.8 -> 86.2",
+  "new cotton classes": [
+   "Target Spot",
+   "Powdery Mildew",
+   "Aphids",
+   "Cercospora"
+  ],
+  "sources_added": [
+   "Ashmita2000/Cotton_Leaves (HF)",
+   "Project-AgML/cotton_disease_classification",
+   "Project-AgML/cotton_leaf_disease_classification",
+   "Project-AgML/cotton_leaf_disease_classification_bangladesh_2",
+   "iNaturalist Gossypium research-grade CC photos"
+  ]
  }
 }
