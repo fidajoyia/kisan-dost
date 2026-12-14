@@ -458,7 +458,8 @@ html[lang="en"] .back svg{transform:scaleX(-1)}
 
 /* ---- Laptop / tablet: same design, just uses the wider screen (phones unchanged) ---- */
 @media (min-width:720px){
-  .app,.bottomnav{max-width:min(1180px,100%)}
+  .app,.bottomnav{max-width:none;width:100%}
+  .app{box-shadow:none}
   .screen{padding:18px 24px 12px}
   .pickloc{margin:12px 24px 0}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
