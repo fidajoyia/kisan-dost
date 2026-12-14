@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Kisan Dost",
+  title: "AgriSmart",
   description: "پتے کی تصویر سے فصل کی پہچان، بیماری کی ابتدائی تشخیص، لائیو موسم اور آبپاشی کا مشورہ",
 };
 

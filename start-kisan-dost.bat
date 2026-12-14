@@ -1,5 +1,5 @@
 @echo off
-title Kisan Dost
+title AgriSmart
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
@@ -11,7 +11,7 @@ echo Checking packages...
 call npm install --no-audit --no-fund
 if errorlevel 1 ( pause & exit /b )
 echo.
-echo Kisan Dost is starting at http://localhost:3000  - keep this window open.
+echo AgriSmart is starting at http://localhost:3000  - keep this window open.
 echo (If port 3000 is busy it will use 3001.)
 call npm run dev
 pause

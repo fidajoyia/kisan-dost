@@ -1,4 +1,6 @@
-# Kisan Dost (کسان دوست)
+# AgriSmart (ایگری اسمارٹ)
+
+_Formerly "Kisan Dost". The live address and the GitHub repository keep the old name._
 
 A phone app for Pakistani farmers, in Urdu. Take a photo of a leaf and it names the disease and the spray. It also shows the farm's weather and watering advice, disease warnings for the area, a 7-month flood outlook for the rivers (including water coming from India), seeds matched to the farm's weather, and new research from the world's top agricultural universities.
 

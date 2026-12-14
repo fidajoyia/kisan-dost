@@ -95,7 +95,7 @@ export default function Home() {
   // the whole page follows the chosen language: right-to-left for Urdu, left-to-right for English
   useEffect(() => {
     const h = document.documentElement; h.lang = lang === "ur" ? "ur" : "en"; h.dir = lang === "ur" ? "rtl" : "ltr";
-    document.title = lang === "ur" ? "کسان دوست" : "Kisan Dost";
+    document.title = lang === "ur" ? "ایگری اسمارٹ" : "AgriSmart";
   }, [lang]);
 
   // 2. Place name + live weather as soon as coordinates exist.
@@ -270,7 +270,7 @@ export default function Home() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>{t("کسان دوست")}</h1>
+        <h1>{t("ایگری اسمارٹ")}</h1>
         <button type="button" className="tb-place" aria-expanded={picking} onClick={() => setPicking((v) => !v)}>
           <Ico.pin /><span>{placeShort}</span>
           {wxState === "ok" ? <b className="num">{n0(wx.current?.temp)}°</b> : null}
