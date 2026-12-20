@@ -456,6 +456,30 @@ html[lang="en"] .back svg{transform:scaleX(-1)}
 .rs-tags{margin:2px 0 0;font-size:.85rem;color:var(--leaf)}
 .rs-title{display:block;text-align:left;font-weight:600}
 
+/* ---- Groundwater: depth in the district, boring test, lab report ---- */
+.gw-h{font-size:1.05rem;margin:0 0 6px;color:var(--nehar)}
+.gw-big{font-size:1.05rem;line-height:1.9;margin:0 0 8px}
+.gw-big b{color:var(--nehar);font-size:1.2rem}
+.gw-bars{display:flex;flex-direction:column;gap:4px}
+.gw-bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:.84rem;color:var(--muted)}
+.gw-bar i{height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:block}
+.gw-bar em{display:block;height:100%;border-radius:99px;background:var(--muted);opacity:.55}
+.gw-bar.on{color:var(--ink);font-weight:600} .gw-bar.on em{background:var(--nehar);opacity:1}
+.gw-bar b{text-align:end;font-weight:600}
+.gw-unit{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.gw-unit button{font:inherit;font-size:.86rem;border:0;background:none;color:var(--muted);padding:6px 14px;cursor:pointer;direction:ltr}
+.gw-unit button.on{background:var(--nehar);color:#fff;font-weight:700}
+.gw-rows{display:flex;flex-direction:column;gap:6px}
+.gw-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 7.5em;gap:8px;align-items:center}
+.gw-row.head{font-size:.8rem;color:var(--muted)}
+.gw-lv{font-size:.78rem;font-weight:700;font-style:normal;border-radius:99px;padding:2px 10px;text-align:center;background:var(--lv-soft);color:var(--lv);white-space:nowrap}
+.gw-res{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--lv-soft);border-inline-start:5px solid var(--lv)}
+.gw-res p{margin:2px 0;line-height:1.9}
+.gw-lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gw-lab label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--muted)}
+.gw-lab label span{direction:ltr;text-align:start}
+.gw-lab em{align-self:flex-start}
+
 /* ---- Laptop / tablet: same design, just uses the wider screen (phones unchanged) ---- */
 @media (min-width:720px){
   .app,.bottomnav{max-width:none;width:100%}

@@ -8,6 +8,7 @@ import { FloodOutlook, FloodCard } from "./flood";
 import { TrainedCrops } from "./crops";
 import { WaterScreen } from "./water";
 import { MandiRates, Schemes } from "./mandi";
+import { GroundWater } from "./groundwater";
 import { diagnoseLocally, warmLeafModel } from "./leaf-local";
 import { t, setLang as setAppLang, isUr, locale, placeName } from "@/lib/en";
 
@@ -315,7 +316,7 @@ export default function Home() {
                 <Schemes lang={lang} />
               </Screen>
             )
-            : tab === "water" ? <Screen bare title={t("دریا، بیراج اور نہریں")} sub={t("ہر ہیڈ ورکس پر پانی کی آمد اور نہروں میں پانی")}><WaterScreen data={water} state={waterState} lang={lang} onRetry={() => setWaterTry((n) => n + 1)} /></Screen>
+            : tab === "water" ? <Screen bare title={t("دریا، بیراج اور نہریں")} sub={t("ہر ہیڈ ورکس پر پانی کی آمد اور نہروں میں پانی")}><WaterScreen data={water} state={waterState} lang={lang} onRetry={() => setWaterTry((n) => n + 1)} /><div style={{ marginTop: 18 }}><GroundWater lang={lang} loc={loc} coords={coords} /></div></Screen>
             : busy ? <div className="card"><div className="thinking"><div className="spin" /><span>{t("تصویر کا معائنہ ہو رہا ہے… چند سیکنڈ")}</span></div></div>
             : result ? (
               <div className="stack">
@@ -438,7 +439,7 @@ function WeatherScreen({ lang, wx, wxState, outlook, outState }) {
   );
 }
 
-// Home: the seven things the app does, each with today's answer in a few words
+// Home: the eight things the app does, each with today's answer in a few words
 function Tiles({ lang, wx, wxState, outlook, flood, mandi, go }) {
   const alerts = arr(outlook?.alerts);
   const high = alerts.filter((a) => a.level === "high").length;
@@ -451,6 +452,7 @@ function Tiles({ lang, wx, wxState, outlook, flood, mandi, go }) {
     ["weather", "rain", Ico.drop, t("بارش اور زمین کی نمی"), wxState === "ok" ? t((IRR[wx.irrigation?.need] || IRR.unknown)[1]) : "", "water"],
     ["flood", null, Ico.water, t("سیلاب کی وارننگ"), fl ? FL[fl] : "", ["high", "severe"].includes(fl) ? "bad" : "water"],
     ["water", null, Ico.dam, t("ڈیم، دریا اور نہریں"), tar != null ? (isUr() ? `ڈیم ${Math.min(100, Math.round(tar))}٪ بھرا` : `Dam ${Math.min(100, Math.round(tar))}% full`) : t("بیراجوں پر پانی"), "water"],
+    ["water", "groundwater", Ico.drop, t("زیرِ زمین پانی"), t("بورنگ اور پانی کا معیار"), "water"],
     ["seeds", null, Ico.sprout, t("بیج کا مشورہ"), t("آپ کے موسم کے مطابق"), "leaf"],
     ["mandi", null, Ico.market, t("منڈی کے ریٹ"), pick1 ? (isUr() ? `${pick1.ur} ${Number(pick1.price).toLocaleString("en-US")} روپے من` : `${pick1.name} Rs ${Number(pick1.price).toLocaleString("en-US")} / maund`) : t("آج کے ریٹ"), "sun"],
     ["mandi", "schemes", Ico.scheme, t("سرکاری اسکیمیں"), t("کسان کارڈ، ٹریکٹر"), "sun"],
