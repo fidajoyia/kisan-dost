@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BANDS, districtDepth, toEC, ecLevel, sarLevel, rscLevel, boringAdvice } from "@/lib/groundwater";
 import { nearestDistrict } from "@/lib/districts";
 import { placeName } from "@/lib/en";
+import { invert, verdict, waterClass, FT } from "@/lib/ves";
 
 const pick = (lang, ur, en) => (lang === "ur" ? ur : en);
 // census districts that the app's district list does not have
@@ -46,6 +47,7 @@ export function GroundWater({ lang, loc, coords }) {
           </>
         )}
       </section>
+      <VesReport lang={lang} coords={coords} />
       <BoringTest lang={lang} />
       <LabReport lang={lang} />
     </div>
@@ -130,6 +132,101 @@ function LabReport({ lang }) {
           {worst === 1 ? <p>{pick(lang, "نہری پانی کے ساتھ ملا کر لگائیں؛ گندم، جو اور کپاس ایسا پانی بہتر برداشت کرتی ہیں۔", "Mix it with canal water; wheat, barley and cotton tolerate it better.")}</p> : null}
           {salty ? <p>{pick(lang, "نمکیات زیادہ ہیں: اکیلا نہ لگائیں، نہری پانی ملا کر لگائیں اور کھیت کو اچھی طرح سیراب کریں تاکہ نمک نیچے بہہ جائے۔", "Too salty: do not use it alone; mix with canal water and irrigate well so the salt washes down.")}</p> : null}
           {sodic ? <p>{pick(lang, "سوڈیم یا کاربونیٹ زیادہ ہے: زمین سخت ہو جاتی ہے؛ کھیت میں جپسم ڈالیں اور ٹیوب ویل کے پانی کے ساتھ جپسم استعمال کریں۔", "Too much sodium or carbonate: the soil gets hard; apply gypsum to the field and with the tubewell water.")}</p> : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+// Paani-check report (VES): the AB/2 and resistivity readings of a sounding at this spot -> layers -> sweet water depth.
+const STEPS = [1.5, 3, 5, 8, 12, 20, 30, 45, 65, 90, 120, 150];
+const ft5 = (m) => Math.max(5, Math.round((m * FT) / 5) * 5);
+const CLS = [["میٹھا", "Sweet", "ok"], ["گزارے لائق", "Marginal", "mod"], ["کھارا", "Salty", "sev"]];
+function VesReport({ lang, coords }) {
+  const [rows, setRows] = useState(STEPS.map((s) => ({ s: String(s), r: "" })));
+  const [res, setRes] = useState(null), [msg, setMsg] = useState("");
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState(() => { try { return JSON.parse(localStorage.getItem("kd-ves") || "[]"); } catch { return []; } });
+  const set = (i, k, v) => { setRes(null); setRows(rows.map((r, j) => (j === i ? { ...r, [k]: v } : r))); };
+  const run = () => {
+    const pts = rows.map((r) => [Number(r.s), Number(r.r)]).filter(([a, b]) => a > 0 && b > 0).sort((a, b) => a[0] - b[0]);
+    if (pts.length < 6) { setMsg(pick(lang, "کم از کم 6 ریڈنگز لکھیں۔", "Write at least 6 readings.")); setRes(null); return; }
+    const out = invert(pts.map((x) => x[0]), pts.map((x) => x[1]));
+    if (out.misfitPct > 12) { setMsg(pick(lang, "ریڈنگز آپس میں نہیں ملتیں۔ نمبر دوبارہ چیک کریں یا یہ ریڈنگ دوبارہ لیں۔", "The readings do not fit together. Check the numbers or take them again.")); setRes(null); return; }
+    setMsg(""); setRes({ ...out, v: verdict(out.layers, pts[pts.length - 1][0]) });
+  };
+  const save = () => {
+    const item = { name: name || pick(lang, "کھیت", "Field"), date: new Date().toISOString().slice(0, 10), at: coords ? [coords.lat, coords.lon] : null, v: res.v, layers: res.layers };
+    const next = [item, ...saved].slice(0, 30); setSaved(next); localStorage.setItem("kd-ves", JSON.stringify(next)); setName("");
+  };
+  const v = res?.v;
+  return (
+    <section className="card gw">
+      <h4 className="gw-h">{pick(lang, "پانی چیک والوں کی رپورٹ: اس ایکڑ میں میٹھا پانی کہاں ہے", "Paani-check report: where is sweet water under this acre")}</h4>
+      <p className="hint" style={{ marginTop: 0 }}>{pick(lang, "بورنگ سے پہلے پانی چیک والے زمین میں سلاخیں لگا کر جو ریڈنگز لیتے ہیں، وہ یہاں لکھیں: ہر فاصلے (AB/2، میٹر) پر ریزسٹیویٹی (اوہم میٹر)۔", "Before boring, the paani-check team puts rods in the ground and takes readings. Write them here: resistivity (ohm-m) at each spacing (AB/2, metres).")}</p>
+      <div className="gw-rows">
+        <div className="gw-row ves head"><span>AB/2 (m)</span><span>{pick(lang, "ریزسٹیویٹی (Ω·m)", "Resistivity (Ω·m)")}</span></div>
+        {rows.map((r, i) => (
+          <div key={i} className="gw-row ves">
+            <input type="number" inputMode="decimal" min="0" step="any" value={r.s} onChange={(e) => set(i, "s", e.target.value)} aria-label="AB/2" />
+            <input type="number" inputMode="decimal" min="0" step="any" placeholder="—" value={r.r} onChange={(e) => set(i, "r", e.target.value)} aria-label={pick(lang, "ریزسٹیویٹی", "Resistivity")} />
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
+        <button type="button" className="btn ghost" onClick={() => setRows([...rows, { s: "", r: "" }])}>{pick(lang, "+ ایک اور ریڈنگ", "+ Another reading")}</button>
+        <button type="button" className="btn" onClick={run}>{pick(lang, "نتیجہ دیکھیں", "Show result")}</button>
+      </div>
+      {msg ? <div className="gw-res lv-mod"><p>{msg}</p></div> : null}
+      {v ? (
+        <>
+          <div className="ves-col" aria-hidden="true">
+            {res.layers.filter((L) => L.top < v.reach).map((L, i) => {
+              const bot = L.bottom == null ? v.reach : Math.min(L.bottom, v.reach), c = i === 0 ? null : waterClass(L.rho);
+              return (
+                <div key={i} className={`ves-l ${c == null ? "top" : "lv-" + CLS[c][2]}`} style={{ flexGrow: Math.max(0.6, bot - L.top) }}>
+                  <span className="num">{i === 0 ? 0 : ft5(L.top)}–{L.bottom == null || L.bottom > v.reach ? "…" : ft5(bot)} {pick(lang, "فٹ", "ft")}</span>
+                  <b>{c == null ? pick(lang, "اوپر کی مٹی", "Topsoil") : pick(lang, CLS[c][0], CLS[c][1])}</b>
+                </div>
+              );
+            })}
+          </div>
+          <div className={`gw-res lv-${v.sweetTop == null ? "sev" : v.saltyFrom != null || v.marginalFrom != null ? "mod" : "ok"}`}>
+            {v.sweetTop == null ? (
+              <p><b>{pick(lang, `اس جگہ ${ft5(v.reach)} فٹ تک میٹھا پانی نہیں ملا۔`, `No sweet water here down to ${ft5(v.reach)} ft.`)}</b> {pick(lang, "یہاں بور نہ کریں؛ کھیت میں کسی اور جگہ ریڈنگ لیں۔", "Do not bore here; take readings at another spot in the field.")}</p>
+            ) : (
+              <>
+                <p><b>{pick(lang, `میٹھا پانی ${ft5(v.sweetTop)} سے ${ft5(v.sweetBottom)} فٹ تک ہے۔`, `Sweet water from ${ft5(v.sweetTop)} to ${ft5(v.sweetBottom)} ft.`)}
+                  {v.saltyFrom != null ? pick(lang, ` ${ft5(v.saltyFrom)} فٹ سے کھارا۔`, ` Salty from ${ft5(v.saltyFrom)} ft.`) : v.marginalFrom != null ? pick(lang, ` ${ft5(v.marginalFrom)} فٹ سے گزارے لائق۔`, ` Marginal from ${ft5(v.marginalFrom)} ft.`) : ""}</b></p>
+                {(() => {
+                  const stop = v.saltyFrom ?? v.marginalFrom;
+                  const limit = stop != null ? stop - Math.max(6, stop * 0.15) : v.sweetBottom;
+                  const from = Math.max(v.sweetTop + 3, v.sweetTop + (limit - v.sweetTop) * 0.35);
+                  return limit > from + 3
+                    ? <p>{pick(lang, `فلٹر ${ft5(from)} سے ${ft5(limit)} فٹ کے درمیان لگائیں${stop != null ? ` اور بور ${ft5(limit)} فٹ سے نیچے نہ لے جائیں` : ""}۔`, `Put the filter between ${ft5(from)} and ${ft5(limit)} ft${stop != null ? ` and do not bore below ${ft5(limit)} ft` : ""}.`)}</p>
+                    : <p>{pick(lang, "میٹھی تہہ پتلی ہے: بور زیادہ گہرا نہ کریں اور کم پانی والا (چھوٹا) پمپ لگائیں تاکہ نیچے کا کھارا پانی اوپر نہ کھنچے۔", "The sweet layer is thin: keep the bore shallow and use a smaller pump so the salty water below is not pulled up.")}</p>;
+                })()}
+                {v.saltyFrom == null && v.marginalFrom == null ? <p>{pick(lang, `${ft5(v.reach)} فٹ سے نیچے کا ان ریڈنگز سے پتا نہیں چلتا۔`, `These readings do not show below ${ft5(v.reach)} ft.`)}</p> : null}
+              </>
+            )}
+            <p className="hint" style={{ margin: "6px 0 0" }}>{pick(lang, "بورنگ کے وقت نیچے والا \"بورنگ ٹیسٹ\" بھی کریں تاکہ پانی ہر گہرائی پر چکھ کر پکا ہو جائے۔", "While boring, also do the \"boring test\" below to confirm the water at each depth.")}</p>
+          </div>
+          <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+            <input className="ves-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={pick(lang, "کھیت کا نام (مثلاً شمالی ایکڑ)", "Field name (e.g. north acre)")} />
+            <button type="button" className="btn ghost" onClick={save}>{pick(lang, "محفوظ کریں", "Save")}</button>
+          </div>
+        </>
+      ) : null}
+      {saved.length ? (
+        <div className="ves-saved">
+          <h5>{pick(lang, "میرے کھیتوں کے نتیجے", "My fields")}</h5>
+          {saved.map((x, i) => (
+            <div key={i} className="ves-item">
+              <b>{x.name}</b><span className="num">{x.date}</span>
+              <span>{x.v.sweetTop == null ? pick(lang, "میٹھا پانی نہیں", "No sweet water") : pick(lang, `میٹھا ${ft5(x.v.sweetTop)}–${ft5(x.v.sweetBottom)} فٹ`, `Sweet ${ft5(x.v.sweetTop)}–${ft5(x.v.sweetBottom)} ft`)}{x.v.saltyFrom != null ? pick(lang, ` · کھارا ${ft5(x.v.saltyFrom)} فٹ سے`, ` · salty from ${ft5(x.v.saltyFrom)} ft`) : ""}</span>
+              <button type="button" aria-label={pick(lang, "ہٹائیں", "Remove")} onClick={() => { const n = saved.filter((_, j) => j !== i); setSaved(n); localStorage.setItem("kd-ves", JSON.stringify(n)); }}>×</button>
+            </div>
+          ))}
         </div>
       ) : null}
     </section>

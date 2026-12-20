@@ -480,6 +480,17 @@ html[lang="en"] .back svg{transform:scaleX(-1)}
 .gw-lab label span{direction:ltr;text-align:start}
 .gw-lab em{align-self:flex-start}
 
+.gw-row.ves{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.ves-col{display:flex;flex-direction:column;height:300px;margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ves-l{display:flex;justify-content:space-between;align-items:center;padding:0 12px;min-height:30px;background:var(--lv-soft);border-inline-start:6px solid var(--lv);font-size:.9rem}
+.ves-l.top{background:#efe6cf;color:#4a3d22;border-inline-start-color:#b9a47a}
+.ves-name{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ves-saved{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.ves-saved h5{margin:0 0 6px;font-size:.95rem}
+.ves-item{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.86rem;padding:4px 0}
+.ves-item span.num{color:var(--muted)}
+.ves-item button{border:0;background:none;font-size:1.2rem;color:var(--muted);cursor:pointer}
+
 /* ---- Laptop / tablet: same design, just uses the wider screen (phones unchanged) ---- */
 @media (min-width:720px){
   .app,.bottomnav{max-width:none;width:100%}
